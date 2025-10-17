@@ -1,0 +1,44 @@
+.container {
+  transition: transform 0.4s, box-shadow 0.4s;
+}
+.container:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+input {
+  transition: 0.3s;
+}
+input:focus {
+  border-color: #3498db;
+  box-shadow: 0 0 5px rgba(52,152,219,0.5);
+}
+
+button {
+  transition: background 0.3s, transform 0.3s;
+}
+button:hover {
+  background:#2980b9;
+  transform: scale(1.05);
+}
+@media (max-width:600px){
+  .container {
+    width:90%;
+    padding:20px;
+  }
+  button {
+    padding:8px;
+  }
+}
+body {
+  background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+}
+input[type="text"],
+input[type="password"] {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 8px 0;
+  padding: 10px;
+}
+

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login & Register</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #f0f2f5;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      width: 300px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 5px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      background: #3498db;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #2980b9;
+    }
+    .switch {
+      text-align: center;
+      margin-top: 10px;
+      cursor: pointer;
+      color: #3498db;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <!-- Register Form -->
+    <form id="registerForm">
+      <h2>Register</h2>
+      <input type="text" id="regUsername" placeholder="Email" required />
+      <input type="password" id="regPassword" placeholder="Password" required />
+      <button type="submit">Register</button>
+      <p class="switch" onclick="toggleForms()">Already have an account? Login</p>
+    </form>
+
+    <!-- Login Form -->
+    <form id="loginForm" style="display: none">
+      <h2>Login</h2>
+      <input type="text" id="loginUsername" placeholder="Email" required />
+      <input type="password" id="loginPassword" placeholder="Password" required />
+      <button type="submit">Login</button>
+      <p class="switch" onclick="toggleForms()">Don't have an account? Register</p>
+    </form>
+  </div>
+
+  <!-- ✅ Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+
+  <!-- ✅ ตั้งค่า Firebase -->
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyCwnWPp_0i43NoiImbFUz0Mjex47mvCgqY",
+      authDomain: "projectx-52714.firebaseapp.com",
+      projectId: "projectx-52714",
+      storageBucket: "projectx-52714.appspot.com",
+      messagingSenderId: "600289562057",
+      appId: "1:600289562057:web:6ba96b389237361f5c2c18"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+  </script>
+
+  <!-- ✅ Register / Login -->
+  <script>
+    function toggleForms() {
+      document.getElementById("registerForm").style.display =
+        document.getElementById("registerForm").style.display === "none"
+          ? "block"
+          : "none";
+      document.getElementById("loginForm").style.display =
+        document.getElementById("loginForm").style.display === "none"
+          ? "block"
+          : "none";
+    }
+
+    // ✅ Register
+    document
+      .getElementById("registerForm")
+      .addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = document.getElementById("regUsername").value;
+        const password = document.getElementById("regPassword").value;
+
+        auth
+          .createUserWithEmailAndPassword(email, password)
+          .then((userCredential) => {
+            alert("สมัครสมาชิกสำเร็จ!");
+            toggleForms();
+          })
+          .catch((error) => alert("❌ " + error.message));
+      });
+
+    // ✅ Login
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("loginUsername").value;
+      const password = document.getElementById("loginPassword").value;
+
+      auth
+        .signInWithEmailAndPassword(email, password)
+        .then((userCredential) => {
+          const user = userCredential.user;
+          alert("เข้าสู่ระบบสำเร็จ! ยินดีต้อนรับ " + user.email);
+        })
+        .catch((error) => alert("❌ " + error.message));
+    });
+  </script>
+</body>
+</html>
